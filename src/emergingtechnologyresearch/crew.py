@@ -2,7 +2,6 @@ from crewai import Agent, Crew, Process, Task
 from crewai.project import CrewBase, agent, crew, task
 from crewai.agents.agent_builder.base_agent import BaseAgent
 from typing import List
-from crewai_tools import BedrockKBRetrieverTool
 
 # If you want to run a snippet of code before or after the crew starts,
 # you can use the @before_kickoff and @after_kickoff decorators
@@ -19,13 +18,6 @@ class Section(BaseModel):
 
 class ResearchReport(BaseModel):
     sections: List[Section] = Field(description="The sections of the report")
-
-# Initialize the tool
-kb_tool = BedrockKBRetrieverTool(
-    knowledge_base_id="AOJ5L2NPVQ", # type: ignore
-    number_of_results=5
-)
-
 
 @CrewBase
 class Emergingtechnologyresearch():
@@ -45,7 +37,7 @@ class Emergingtechnologyresearch():
         return Agent(
             config=self.agents_config['researcher'], # type: ignore[index]
             verbose=True,
-            tools=[kb_tool]
+            tools=[searchTool]
         )
 
     @agent
@@ -53,7 +45,7 @@ class Emergingtechnologyresearch():
         return Agent(
             config=self.agents_config['reporting_analyst'], # type: ignore[index]
             verbose=True,
-            tools=[kb_tool]
+            tools=[searchTool]
         )
 
     # To learn more about structured task outputs,

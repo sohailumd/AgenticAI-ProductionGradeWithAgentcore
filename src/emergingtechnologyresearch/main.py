@@ -95,7 +95,7 @@ def run():
     Run the crew.
     """
     inputs = {
-        'topic': 'Quantun computing in cyber security',
+        'topic': 'Electric vehicles',
         'current_year': str(datetime.now().year)
     }
     with langfuse.start_as_current_observation(
@@ -112,7 +112,7 @@ def train():
     Train the crew for a given number of iterations.
     """
     inputs = {
-        "topic": "FIFA 2026 World Cup",
+        "topic": "Quantun computing for cyber security",
         'current_year': str(datetime.now().year)
     }
     try:
@@ -136,7 +136,7 @@ def test():
     Test the crew execution and returns the results.
     """
     inputs = {
-        "topic": "FIFA 2026 World Cup",
+        "topic": "Quantun computing for cyber security",
         "current_year": str(datetime.now().year)
     }
 
@@ -162,7 +162,7 @@ def run_with_trigger():
 
     inputs = {
         "crewai_trigger_payload": trigger_payload,
-        "topic": "FIFA 2026 World Cup",
+        "topic": "Quantun computing for cyber security",
         "current_year": ""
     }
 
