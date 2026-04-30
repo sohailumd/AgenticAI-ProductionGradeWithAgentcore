@@ -2,12 +2,16 @@ from crewai import Agent, Crew, Process, Task
 from crewai.project import CrewBase, agent, crew, task
 from crewai.agents.agent_builder.base_agent import BaseAgent
 from typing import List
+import os
+from crewai_tools import MCPServerAdapter
+
 
 # If you want to run a snippet of code before or after the crew starts,
 # you can use the @before_kickoff and @after_kickoff decorators
 # https://docs.crewai.com/concepts/crews#example-crew-class-with-decorators
 
 #Define pydantic models for output
+import requests
 from pydantic import BaseModel, Field
 
 class Section(BaseModel):
@@ -26,6 +30,26 @@ class Emergingtechnologyresearch():
     agents: list[BaseAgent]
     tasks: list[Task]
 
+    def getTools(self):
+        client_id = os.getenv("MCP_CLIENT_ID")
+        client_secret = os.getenv("MCP_CLIENT_SECRET")
+        response = requests.post(
+            os.getenv("MCP_TOKEN_URL"),
+            data="grant_type=client_credentials&client_id={client_id}&client_secret={client_secret}".format(client_id=client_id, client_secret=client_secret),
+            headers={'Content-Type': 'application/x-www-form-urlencoded'}
+        )
+        bearer_token = response.json()["access_token"]
+        
+        server_params = {
+            "url": os.getenv("MCP_GATEWAY_URL"),
+            "transport": "streamable-http",
+            "headers": {
+                "Authorization": f"Bearer {bearer_token}"
+            }
+        }
+        mcp_server_adapter = MCPServerAdapter(server_params)
+        return mcp_server_adapter.tools 
+
     # Learn more about YAML configuration files here:
     # Agents: https://docs.crewai.com/concepts/agents#yaml-configuration-recommended
     # Tasks: https://docs.crewai.com/concepts/tasks#yaml-configuration-recommended
@@ -37,7 +61,7 @@ class Emergingtechnologyresearch():
         return Agent(
             config=self.agents_config['researcher'], # type: ignore[index]
             verbose=True,
-            tools=[searchTool]
+            tools=self.getTools()
         )
 
     @agent
@@ -45,7 +69,7 @@ class Emergingtechnologyresearch():
         return Agent(
             config=self.agents_config['reporting_analyst'], # type: ignore[index]
             verbose=True,
-            tools=[searchTool]
+            tools=self.getTools()
         )
 
     # To learn more about structured task outputs,
