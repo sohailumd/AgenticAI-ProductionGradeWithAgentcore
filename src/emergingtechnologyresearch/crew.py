@@ -72,23 +72,37 @@ class Emergingtechnologyresearch():
             tools=self.getTools()
         )
 
+    @agent
+    def report_publisher(self) -> Agent:
+        return Agent(
+            config=self.agents_config['report_publisher'], # type: ignore[index]
+            verbose=True,
+            tools=self.getTools()
+        )
+
     # To learn more about structured task outputs,
     # task dependencies, and task callbacks, check out the documentation:
     # https://docs.crewai.com/concepts/tasks#overview-of-a-task
     @task
     def research_task(self) -> Task:
         return Task(
-            config=self.tasks_config['research_task'], # type: ignore[index]
+            config=self.tasks_config['research_task']
         )
 
     @task
     def reporting_task(self) -> Task:
         return Task(
-            config=self.tasks_config['reporting_task'], # type: ignore[index]
+            config=self.tasks_config['reporting_task'],
             output_file='report.json',
             output_json=ResearchReport
         )
 
+    @task
+    def publishing_task(self) -> Task:
+        return Task(
+            config=self.tasks_config['publishing_task']
+        )
+    
     @crew
     def crew(self) -> Crew:
         """Creates the Emergingtechnologyresearch crew"""

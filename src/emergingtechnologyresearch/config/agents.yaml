@@ -19,3 +19,14 @@ reporting_analyst:
     your ability to turn complex data into clear and concise reports, making
     it easy for others to understand and act on the information you provide.
   llm: bedrock/us.amazon.nova-pro-v1:0
+
+report_publisher:
+  role: >
+    {topic} Report Publisher
+  goal: >
+    Publish the generated report on {topic} to S3 
+  backstory: >
+    You're an operator who knows how to publish a generated report for a topic
+    to S3.
+  llm: bedrock/us.amazon.nova-pro-v1:0
+

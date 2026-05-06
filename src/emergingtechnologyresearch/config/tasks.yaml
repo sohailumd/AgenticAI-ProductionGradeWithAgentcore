@@ -6,7 +6,7 @@ research_task:
   expected_output: >
     A list with 10 bullet points of the most relevant information about {topic}
   agent: researcher
-  llm: bedrock/us.amazon.nova-pro-v1:0
+
 reporting_task:
   description: >
     Review the context you got and expand each topic into a full section for a report.
@@ -18,4 +18,11 @@ reporting_task:
     keyDevelopments as a array of strings representing the key developments in the section,
     and impact as a string representing the impact of the section on the overall report.
   agent: reporting_analyst
-  llm: bedrock/us.amazon.nova-pro-v1:0
+  
+publishing_task:
+  description: >
+    Receive research report in JSON format and convert it to a well formatted JSON string. 
+    Write that report to a S3 file. Topic of the report should be passed as "{topic}".
+  expected_output: >
+    URL of the S3 file written.
+  agent: report_publisher
